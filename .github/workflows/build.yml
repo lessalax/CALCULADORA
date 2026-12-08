@@ -27,7 +27,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y git zip unzip python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev automake aidl
-          pip install --upgrade pip
+          pip install --upgrade pip setuptools wheel virtualenv
           pip install https://github.com/kivy/buildozer/archive/master.zip cython==0.29.33
 
       - name: Configure Android SDK and Build-Tools
@@ -38,6 +38,9 @@ jobs:
           $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "build-tools;33.0.2" "platforms;android-33"
 
       - name: Build APK with Buildozer
+        env:
+          VIRTUALENV_NO_PERIODIC_UPDATE: "1"
+          PIP_DISABLE_PIP_VERSION_CHECK: "1"
         run: |
           buildozer android debug
 
