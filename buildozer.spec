@@ -9,7 +9,7 @@ source.include_exts = py,png,jpg,kv,atlas,db
 
 version = 0.1
 
-requirements = python3,kivy==2.3.0,kivymd==1.2.0,sqlite3,pillow
+requirements = python3==3.10.14,hostpython3==3.10.14,kivy==2.3.0,kivymd==1.2.0,sqlite3,pillow
 
 presplash.filename = %(source.dir)s/calcu.png
 icon.filename = %(source.dir)s/calcu.png
